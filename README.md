@@ -1,139 +1,124 @@
 # Biggen
 
-**Current version: 3.4.13**
+**Current version: 3.4.14**
 
-Biggen is a mobile-friendly web app for **Pass the Pigs**. Set up players, choose or draw a starting player, record throws, and review scores and game history. The interface supports Dutch, English, and Curaçao Papiamentu.
+Biggen is a mobile-friendly, standalone HTML web app for **Pass the Pigs**, with player setup, scoring, starting-player selection, game history, charts, statistics, and local JSON backup/restore. Available languages: Dutch, English, and Curaçao Papiamentu.
 
 ## Features
 
-- Add, rename, reorder, select, archive, restore, and remove players.
-- Choose or randomly draw the starting player without changing the roster order.
-- Record throws, bank turn points, and handle special outcomes.
-- Undo actions when correcting input.
-- View score progression **per round** or **per throw**.
-- Browse game history, statistics, and the Hall of Fame.
-- Export and import game data as JSON.
-- Select a language using SVG flags for the Netherlands, United Kingdom, and Curaçao.
-- Responsive controls and custom SVG icons.
+- Add, rename, select, reorder, archive, restore, or remove players.
+- Choose or draw the starting player without changing the roster order.
+- Record scoring throws and special outcomes: Pig Out (Lui varken), Oinker (Beestenbende), and Piggyback (Zwijnenboel).
+- Bank turn points, undo actions, and recognize the winner at 100 or more points.
+- View score progression per round or per throw, game history, and Hall of Fame.
+- Export/import local game data as JSON; select a language using SVG flags.
 
 ## Getting started
 
-1. Open `index.html` in a browser, for example through GitHub Pages.
-2. Set up players and select or draw the starting player.
-3. Record each throw. Continue throwing or bank the accumulated turn points.
-4. Open **Statistics** to review history, score charts, and the Hall of Fame.
-5. Back up your data regularly under **Statistics → Management → Export**.
+1. Publish the standalone app as `index.html`, for example through GitHub Pages.
+2. Add and select players, then choose or draw a starting player.
+3. Record throws; bank points with **Next**, or continue throwing.
+4. Review **Statistics** and export a backup regularly under **Statistics → Manage → Export**.
 
-### Add to the iPhone Home Screen
+### iPhone Home Screen
 
-Open the published GitHub Pages site in Safari, tap **Share → Add to Home Screen**. A custom Home Screen icon requires a published `apple-touch-icon.png` and a matching reference in the HTML `<head>`. Verify these assets in your deployed version: their inclusion is not confirmed in the available v3.4.13 source.
+In Safari, open the published site and use **Share → Add to Home Screen**. A custom icon requires a deployed `apple-touch-icon.png` and the appropriate HTML reference; verify those assets separately.
 
 ## Game rules
 
-The in-app rules are organized into five chapters:
-
-1. Game flow
-2. Mixed combinations
-3. Special outcomes
-4. Points
-5. End of the game
-
-The first player to reach **100 points or more** wins. The app does **not** add a house rule that automatically declares the last remaining player the winner. The Dutch term **Lui varken** replaces the earlier typo **Luik varken**; the Papiamentu term is **Porko floho**.
+The in-app rules cover Game flow, Mixed combinations, Special outcomes, Points, and End of the game. The first player to reach **100 points or more** wins. There is no additional automatic-win house rule for the last remaining player.
 
 ## Data and compatibility
 
-Game data is stored locally in the browser. Clearing site data or using another browser or device can make that data unavailable. Export a JSON backup regularly.
+- Data is stored locally in the browser; clearing site data can remove it. Export JSON backups regularly.
+- Chart changes in v3.4.12–v3.4.13 reconstruct intermediate display scores without rewriting history.
+- The v3.4.14 round fix applies to **new game progression**; it does not migrate previously recorded round numbers.
+- Historical round corrections were handled separately through JSON backups. A corrected round count may affect **Fastest win**, but should not change winners or final scores.
+- Keep private game backups out of public GitHub repositories.
 
-- Versions 3.4.12 and 3.4.13 reconstruct intermediate values **for chart display** without rewriting stored historical events.
-- Historical round-number corrections were prepared separately as a **JSON backup**, not applied automatically by an app update. Export your current data before importing a corrected backup.
-- Correcting round counts can change the Hall of Fame's **Fastest win** statistic without changing winners or final scores.
-- Test undo scenarios and iPhone layout after publishing. A JavaScript syntax check is not a substitute for interactive browser testing.
+## Development workflow: branches and pull requests
+
+Use `main` as the stable production branch and a short-lived branch for each change.
+
+For this release:
+
+1. Create `fix/round-tracking-v3.4.14` from `main`.
+2. On that branch, replace `index.html` with the v3.4.14 application and update `README.md`.
+3. Commit both files, for example with `fix: correct round tracking and document v3.4.14`.
+4. Open a pull request with **base: `main`** and **compare: `fix/round-tracking-v3.4.14`**.
+5. Review the diff and test starting-player positions, eliminated players, undo, scores, and history. Do not merge until checks pass.
+6. **Squash and merge** into `main`, verify the GitHub Pages deployment, then delete the branch.
+
+Recommended future branch names: `fix/score-chart`, `feature/player-statistics`, `feature/pwa-support`.
 
 ## Changelog
 
-This history is based on the documented development steps. Not every intermediate HTML version is available as a separate source file; descriptions for those versions are release summaries, not verified Git diffs.
+### v3.4.14
+- Fixed round boundaries when the selected or randomly drawn starting player is not first in the roster.
+- Record `startPlayerId` for newly started games and in completed game history.
+- Determine round changes relative to the original starting position, including when players are eliminated.
+- Updated the visible application version to 3.4.14.
+- Preserved existing scores, winners, undo data, and historical results; no automatic history migration.
+- **Validation:** the previously failing non-first-starter round test passed. Full browser and regression testing is still recommended before merging.
 
 ### v3.4.13
-- Reduced clutter in the **Per throw** chart by showing markers only for relevant score changes, plus starting and ending points.
-- Removed redundant markers for players who were not throwing.
-- Avoided duplicate markers when banking points does not change the displayed score.
-- Left storage, results, and undo logic unchanged.
+- Reduced redundant markers in the per-throw chart; show relevant score changes and starting/ending points.
+- No changes to stored results or undo logic.
 
 ### v3.4.12
-- Reconstructed intermediate scores in **Score progression → Per throw** from recorded throws and accumulated turn points.
-- Handled banking, lost turn points, and winning throws without a separate bank event.
-- Kept the **Per round** chart and stored game history unchanged.
+- Reconstructed intermediate per-throw scores from accumulated turn points.
+- Handled banking, lost turn points, and direct winning throws in the chart without rewriting history.
 
 ### v3.4.11
-- Fixed round boundaries when a player other than the first in the roster starts the game.
-- Recorded `startPlayerId` for new games; a new round starts when play returns to that starting player.
-- Accounted for eliminated players when advancing turns and rounds.
+- Intended to fix rounds for a randomly chosen starting player and introduce `startPlayerId`.
+- **Important:** the subsequently inspected v3.4.13 source still used roster-wrap round tracking; v3.4.14 corrects that implementation.
 
 ### v3.4.10
-- Improved Papiamentu player setup labels to **Set up hungadónan** and **Agregá hungadó**.
+- Improved Papiamentu labels: **Set up hungadónan** and **Agregá hungadó**.
 
 ### v3.4.9
-- Renamed Dutch **Luik varken** to **Lui varken**.
-- Updated the Papiamentu term to **Porko floho**.
+- Renamed Dutch **Luik varken** to **Lui varken**, with Papiamentu **Porko floho**.
 
 ### v3.4.8
-- Replaced direct language switching with a language picker featuring SVG flags for the Netherlands, United Kingdom, and Curaçao.
-- Added Papiamentu alongside Dutch and English, with persistent language selection.
-- Some less common Papiamentu strings may still fall back to English.
+- Added a three-language picker with Netherlands, United Kingdom, and Curaçao SVG flags.
+- Added Papiamentu and persistent language selection; some strings may fall back to English.
 
 ### v3.4.7
-- Clarified when a player banks points and ends a turn.
-- Explicitly described immediate turn termination after Beestenbende.
-- Clarified that play moves to the next active player after Zwijnenboel.
-- Aligned Dutch and English rules.
+- Clarified turn endings and special outcomes; aligned Dutch and English rules.
 
 ### v3.4.6
-- Reordered rules into Game flow, Mixed combinations, Special outcomes, Points, and End of the game.
-- Removed the duplicate lazy-pig passage from Game flow.
-- Moved the 100-point winning condition to End of the game.
+- Reorganized game rules into five chapters and moved the 100-point winning condition to End of the game.
 
 ### v3.4.5
-- Replaced remaining visible emojis with SVG icons, including the starting-player draw, eliminated-player indicator, and close buttons.
-- Removed unused emoji characters from translation strings.
+- Replaced remaining visible emojis with SVG icons and removed unused emoji translations.
 
 ### v3.4.4
-- Brought the **Who starts?** screen into line with the player setup design.
-- Standardized player rows, selected-player highlighting, and button sizing.
+- Refined the **Who starts?** screen to match player setup.
 
 ### v3.4.3
-- Made **Set up players** more compact, with consistent columns for drag handle, selection, name, and delete action.
-- Improved alignment on narrow screens.
+- Improved player setup columns, control alignment, and narrow-screen layout.
 
 ### v3.4.2
-- Improved responsive sizing and consistent height of statistics navigation buttons.
-- Allowed **Game history** to wrap on narrow screens.
-- Described during development; a separate source file is not available for verification.
+- Improved responsive statistics buttons and wrapping of Game history. A separate source snapshot is not available for verification.
 
 ### v3.4.1
-- Refined the player management layout for mobile screens.
-- Aligned archive, restore, and delete actions.
-- Improved display of long player names and archived status.
+- Refined mobile player management, action buttons, long names, and archive status.
 
 ### v3.4.0
-- Transition to the 3.4 series with further interface and statistics refinements.
-- An independently verified, version-specific change list is not available.
+- Transition to the 3.4 series; a verified version-specific diff is unavailable.
 
 ### v3.3.7
-- Intermediate interface development version; source file is available, but no separately confirmed release notes.
+- Intermediate development version; no separately confirmed release notes.
 
 ### v3.3.4–v3.3.6
-- No separately confirmed release notes. These numbers are not presented as verified releases.
+- No separately confirmed release notes; not represented as verified releases.
 
 ### v3.3.3
-- Baseline version for this changelog.
-- Existing foundation for gameplay, players, statistics, and local data storage.
+- Baseline version for this changelog, with gameplay, players, statistics, and local storage.
 
-## Development and deployment
+## Known limitations and release checks
 
-Biggen is distributed as a standalone HTML page. Publish the current app as `index.html` through GitHub Pages, and keep older versions separately if you want to compare releases. Do not commit personal JSON backups containing game history to a public repository.
-
-## Known limitations
-
-- iPhone layout and undo/recovery scenarios still require hands-on regression testing after releases.
-- Historical turns with no recorded throw cannot always be reconstructed with certainty.
-- Papiamentu translations should receive a final review by a native speaker.
+- Test drag-and-drop, language selection, charts, import/export, and undo in a real browser, particularly on iPhone.
+- Historical turns without a recorded throw cannot always be reconstructed with certainty.
+- Papiamentu wording should be reviewed by a native speaker.
+- Before merging a release, confirm the visible footer version, successful tests, and that GitHub Pages deploys from `main`.
