@@ -1,137 +1,70 @@
-# 🐷 Pass the Pigs Scoreboard
+# Biggen / Pass the Pigs
 
-**A mobile-friendly digital scoreboard for Pass the Pigs (Biggen).**
+A mobile-friendly, standalone scorekeeping web app for **Biggen (Pass the Pigs)**. Keep track of turns, scores, winners, game history and player statistics without installing an app or creating an account.
 
-A lightweight web application for tracking scores, managing players, and keeping game statistics while playing Pass the Pigs.
+**Current version: 3.4.10**
 
-Designed primarily for iPhone, but compatible with modern desktop and mobile browsers.
+## Features
 
-## 🎲 Features
+- **Player setup:** add, rename, select and reorder players; optionally draw a random starting player.
+- **Scorekeeping:** record throws and special outcomes, track turn and total scores, and move between players.
+- **Special outcomes:** Lui varken (Pig Out) loses the current turn's points; Beestenbende (Oinker) resets the player's total score; Zwijnenboel (Piggyback) eliminates the player.
+- **Winning:** the first active player to reach **100 points or more** wins. Being the last remaining player does not automatically award a win.
+- **Undo:** reverse the last action, including after a win.
+- **Statistics:** Hall of Fame, wins, win percentages, fastest wins, special-throw counts and game history with score-progression charts.
+- **Player management:** archive, restore and permanently remove players; manage saved game data.
+- **Import/export:** back up and restore data using JSON files.
+- **Languages:** Nederlands, English and Papiamentu, selectable from a menu with SVG flags of the Netherlands, United Kingdom and Curaçao.
+- **Visual design:** custom SVG pig and interface icons, responsive controls and a winner confetti animation (respecting reduced-motion preferences).
 
-### Game Management
+## How to use
 
-- Add, rename, and manage players.
-- Select participants for each game.
-- Change the playing order using drag-and-drop.
-- Optionally draw a random starting player with an animated selection.
-- Automatically rotate between players.
-- Navigate to the previous or next player.
-- Undo scoring actions.
-- Start a new game while retaining player profiles.
+1. Open the app in a modern browser, preferably on a phone.
+2. Add or select players, arrange their order and choose **Start spel / Start game**.
+3. Optionally draw a starting player, or continue without drawing.
+4. Record each throw, end the turn when appropriate, and continue until someone reaches 100 points.
+5. Open **Statistieken / Statistics** to view results, history and data-management options.
+6. Use the language button to choose Dutch, English or Papiamentu.
 
-### Score Tracking
+For the detailed scoring table and special outcomes, open **Spelregels / Rules** inside the app. The app follows the classic Pass the Pigs rules, without the optional Hog Call variant.
 
-- Standard scoring buttons: **1, 5, 10, 15, 20, 40, and 60 points**.
-- **Oinker:** Reset a player's total score to zero.
-- **Piggyback:** Eliminate a player from the current game.
-- Automatically declare the winner when a player reaches **100 points**.
-- Display a dedicated winner screen with final standings.
+## Run and publish
 
-### 📊 Statistics & Game History
+The app is a **single HTML file** containing its CSS, JavaScript and SVG assets. No build step, framework or server-side component is required.
 
-- Automatically save completed games.
-- Track wins, games played, and win percentages.
-- Record scoring actions throughout each game.
-- Visualize score progression by round or individual throw.
-- View historical game results.
-- Maintain a Hall of Fame.
-- Archive, restore, or permanently remove players.
-- Delete individual games or reset statistics.
+To publish with GitHub Pages:
 
-### 🌍 Languages
+1. Place the latest app HTML in your repository as `index.html`.
+2. Commit the change to your chosen branch.
+3. Enable **Settings → Pages** for that branch and its root folder (if not already enabled).
+4. Open the published GitHub Pages URL on your phone.
 
-- 🇳🇱 Dutch (Biggen)
-- 🇬🇧 English (Pass the Pigs)
+There is no separate GitHub Releases process required: versions are tracked through commits and the version label shown in the app.
 
-Switch languages using the globe icon in the header.
+## Data and backups
 
-## 📱 Mobile-Friendly Design
+Game data is stored **locally in the browser** using `localStorage` (key: `biggen-v3-data`, schema version 3). It is not synchronized between devices or browsers.
 
-The interface is optimized for touchscreens and includes:
+- Publishing a new HTML version at the **same origin** normally retains the existing local data.
+- A different domain, browser, device, or cleared browser storage may not have that history.
+- Before major updates, export a JSON backup from **Statistics → Manage**.
+- Importing a backup **replaces** the current stored data. Keep a copy before importing.
+- Archiving a player makes them inactive without deleting historical results. Permanent removal is a separate action.
 
-- Large scoring buttons.
-- Touch-friendly drag-and-drop player ordering.
-- Clear player navigation.
-- Responsive layouts.
-- Colors inspired by the original Biggen game box.
+## Changes since v3.3.3
 
-## 🚀 Getting Started
+- Refined the player setup, starting-player draw, player management, statistics tabs and Hall of Fame layouts for smaller screens.
+- Standardized the pig SVG sizes across scoring, statistics and rules.
+- Added consistent SVG artwork for rules, charts, language, delete, import/export, trophies, dice and close controls, replacing remaining emoji icons.
+- Added a winner celebration animation.
+- Reorganized and clarified the game rules, including the turn flow and special outcomes.
+- Renamed **Luik varken** to **Lui varken**.
+- Added a three-language selection menu and Curaçao-style **Papiamentu** translations, including **Porko floho** for Lui varken.
+- Updated Papiamentu player setup labels to **Set up hungadónan** and **Agregá hungadó**.
+- Preserved the existing local-storage key and data schema for compatibility with saved history.
 
-### Option 1: GitHub Pages
+## Notes
 
-1. Upload `index.html` to your GitHub repository.
-2. Open **Settings → Pages**.
-3. Select **Deploy from a branch**.
-4. Choose `main` and `/ (root)`.
-5. Save the configuration.
-
-Once deployed, open the published website in your browser.
-
-### Option 2: Run Locally
-
-Download `index.html` and open it in a modern web browser.
-
-No installation, server, or database is required.
-
-## 📲 Add to Your iPhone Home Screen
-
-1. Open the published website in Safari.
-2. Tap the **Share** button.
-3. Select **Add to Home Screen**.
-4. Name the shortcut **Pass the Pigs**.
-5. Tap **Add**.
-
-You can now launch the scoreboard directly from your iPhone home screen.
-
-## 💾 Data Storage
-
-All player information, scores, and game statistics are stored locally using the browser's `localStorage`.
-
-**Important:**
-
-- No personal information is uploaded to a server.
-- Data is stored separately on each device.
-- Clearing browser storage may remove saved information.
-- JSON export and import are available for backups.
-
-## 🏆 How to Play
-
-1. Configure your players and their playing order.
-2. Start the game.
-3. Optionally draw a random starting player.
-4. Roll the pigs and register the points.
-5. Continue rolling or pass to the next player.
-6. The first player to reach **100 points** wins.
-
-Detailed scoring rules are available through the 📖 icon.
-
-## 🛠️ Technology
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- Browser localStorage
-- SVG-based score charts
-
-No external frameworks, backend services, or database dependencies.
-
-## 📋 Version
-
-**Current version: 3.0.8**
-
-### Recent Updates
-
-- Added persistent player profiles and game statistics.
-- Introduced game history and score progression charts.
-- Added JSON backup and restore.
-- Improved iPhone drag-and-drop player ordering.
-- Added animated random starting player selection.
-- Improved navigation and mobile usability.
-
-## ⚠️ Disclaimer
-
-This is an unofficial, fan-made digital scoreboard.
-
-Pass the Pigs and Biggen are trademarks of their respective owners.
-
-This project is not affiliated with or endorsed by the official game publishers.
+- The app's JavaScript has passed a syntax check. Complete iPhone/browser regression testing has not yet been performed.
+- Papiamentu text should be reviewed by a fluent speaker; a few less-common interface strings may still use English fallbacks.
+- This is an independent scorekeeping companion, not an official Pass the Pigs product.
